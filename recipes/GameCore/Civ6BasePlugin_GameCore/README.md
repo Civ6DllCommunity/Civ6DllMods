@@ -39,6 +39,7 @@ Civilization VI 的 **GameCore 生命周期插件工程**，跑在 [Civ6DllLoade
 | [ModifierManagerAPI](dll/NewFeature/LuaAPI/ModifierManagerAPI/README.md) | `unit:AttachModifierByID` / `ModifierManager.DetachModifierByID` / `GetCount` |
 | [UnitLevelAPI](dll/NewFeature/LuaAPI/UnitLevelAPI/README.md) | `unit:GetExperience():SetLevel(n)` |
 | [GovernorAPI](dll/NewFeature/LuaAPI/GovernorAPI/README.md) | `Player:GetGovernors():SetAvailableGovPoints(n)` |
+| [MomentAPI](dll/NewFeature/LuaAPI/MomentAPI/README.md) | `CustomMoments.Create(playerID, momentType, plotX, plotY [, text])`（记录自定义历史时刻） |
 | [PlotAPI](dll/NewFeature/LuaAPI/PlotAPI/README.md) | `Plot:ChangeAppeal(n)`（累加增量，不改真实数据） |
 
 ### NewFeature / Requirement —— 新增引擎本来没有的判断条件
