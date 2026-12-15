@@ -108,6 +108,7 @@
 		<ClInclude Include="NewFeature\LuaAPI\ModifierManagerAPI\ModifierManagerAPI.h" />
 		<ClInclude Include="NewFeature\LuaAPI\UnitLevelAPI\UnitLevelAPI.h" />
 		<ClInclude Include="NewFeature\LuaAPI\GovernorAPI\GovernorAPI.h" />
+		<ClInclude Include="NewFeature\LuaAPI\MomentAPI\MomentAPI.h" />
 		<ClInclude Include="NewFeature\LuaAPI\PlotAPI\PlotAPI.h" />
 		<ClInclude Include="NewFeature\Effect\AdjustPlotPropertyEffect\AdjustPlotPropertyEffect.h" />
 		<ClInclude Include="NewFeature\Effect\TriggerEventEffect\TriggerEventEffect.h" />
@@ -132,6 +133,7 @@
 		<ClCompile Include="NewFeature\LuaAPI\ModifierManagerAPI\ModifierManagerAPI.cpp" />
 		<ClCompile Include="NewFeature\LuaAPI\UnitLevelAPI\UnitLevelAPI.cpp" />
 		<ClCompile Include="NewFeature\LuaAPI\GovernorAPI\GovernorAPI.cpp" />
+		<ClCompile Include="NewFeature\LuaAPI\MomentAPI\MomentAPI.cpp" />
 		<ClCompile Include="NewFeature\LuaAPI\PlotAPI\PlotAPI.cpp" />
 		<ClCompile Include="NewFeature\Effect\AdjustPlotPropertyEffect\AdjustPlotProperty.cpp" />
 		<ClCompile Include="NewFeature\Effect\TriggerEventEffect\TriggerEventEffect.cpp" />

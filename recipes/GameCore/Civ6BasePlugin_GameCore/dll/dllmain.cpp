@@ -28,6 +28,7 @@
 #include "NewFeature/LuaAPI/ModifierManagerAPI/ModifierManagerAPI.h"
 #include "NewFeature/LuaAPI/UnitLevelAPI/UnitLevelAPI.h"
 #include "NewFeature/LuaAPI/GovernorAPI/GovernorAPI.h"
+#include "NewFeature/LuaAPI/MomentAPI/MomentAPI.h"
 #include "NewFeature/LuaAPI/PlotAPI/PlotAPI.h"
 #include "Civ6SDK/Core/Init.h"
 #include "Civ6SDK/GameCore/Effects/Objects.h"
@@ -104,6 +105,7 @@ extern "C" __declspec(dllexport) int OnLoad(HookContext* ctx) {
 	ModifierManagerAPI_Init(api);
 	UnitLevelAPI_Init(api);
 	GovernorAPI_Init(api);
+	MomentAPI_Init(api);
 	PlotAPI_Init(api);
 
 	// ---- NewFeature / Requirement + Effect ----
@@ -138,6 +140,7 @@ extern "C" __declspec(dllexport) void OnUnload() {
 	ModifierManagerAPI_Shutdown();
 	UnitLevelAPI_Shutdown();
 	GovernorAPI_Shutdown();
+	MomentAPI_Shutdown();
 	PlotAPI_Shutdown();
 	CustomRequirement_ShutdownPlayerProperty();
 	CustomRequirement_ShutdownPlotRoute();
