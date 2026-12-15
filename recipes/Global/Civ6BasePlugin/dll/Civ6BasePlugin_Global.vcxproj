@@ -167,6 +167,9 @@
 		</Link>
 	</ItemDefinitionGroup>
 	<ItemGroup>
+		<ClInclude Include="NewFeature\Performance\SyncArchiveIndex\SyncArchiveIndex.h" />
+		<ClInclude Include="NewFeature\Performance\SyncArchiveIndex\SyncArchiveIndex_Core.h" />
+		<ClInclude Include="NewFeature\Performance\SyncArchiveIndex\SyncArchiveIndex_Targets.h" />
 		<ClInclude Include="BugFix\TerrainRebake\TerrainRebake.h" />
 		<ClInclude Include="BugFix\UnlockModelLimit\UnlockModelLimit.h" />
 		<ClInclude Include="BugFix\UnlockModelLimit\UnlockModelLimit_Common.h" />
@@ -179,6 +182,7 @@
 		<ClInclude Include="pch.h" />
 	</ItemGroup>
 	<ItemGroup>
+		<ClCompile Include="NewFeature\Performance\SyncArchiveIndex\SyncArchiveIndex.cpp" />
 		<ClCompile Include="BugFix\TerrainRebake\TerrainRebake.cpp" />
 		<ClCompile Include="BugFix\UnlockModelLimit\UnlockModelLimit.cpp" />
 		<ClCompile Include="BugFix\UnlockModelLimit\UnlockModelLimit_Dx12.cpp" />
