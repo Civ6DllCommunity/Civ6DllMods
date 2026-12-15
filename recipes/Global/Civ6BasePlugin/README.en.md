@@ -30,6 +30,12 @@ Every module has its own README explaining what problem it solves, how it is imp
 | --- | --- |
 | [ModConfig](dll/APIExtension/ModConfig/README.md) | A set of out-of-the-box key-value persistence Lua APIs, used to store player settings and progress data |
 
+### NewFeature / Performance — performance optimizations
+
+| Module | What it speeds up |
+| --- | --- |
+| [SyncArchiveIndex](dll/NewFeature/Performance/SyncArchiveIndex/README.en.md) | With many modifiers the sync-object registration table degenerates into a chain tens of thousands long; save loading, turn processing and quitting to the main menu are slowed by quadratic lookups (measured: save loading 143 s → 79 s) |
+
 ---
 
 ## Directory structure
@@ -56,11 +62,15 @@ recipes/Global/Civ6BasePlugin/
     │   ├── TerrainRebake.cpp                # material-slot rewrite; triggered by TerrainTypeRefresh
     │   ├── TerrainElemWindow*.h             # terrain element windows (plains / snow)
     │   └── TerrainHillsNoise.h
-    └── APIExtension/ModConfig/              + README.md
-        ├── MiniJson.h                       # minimal JSON container / parse / serialize
-        ├── ModConfigCore.h                  # file IO + Lua binding (header-only)
-        ├── ModConfig.h
-        └── ModConfig.cpp                    # entry: attached to the engine main state
+    ├── APIExtension/ModConfig/              + README.md
+    │   ├── MiniJson.h                       # minimal JSON container / parse / serialize
+    │   ├── ModConfigCore.h                  # file IO + Lua binding (header-only)
+    │   ├── ModConfig.h
+    │   └── ModConfig.cpp                    # entry: attached to the engine main state
+    └── NewFeature/Performance/SyncArchiveIndex/ + README.md
+        ├── SyncArchiveIndex.h / .cpp        # entry + the two detours (Register / Unregister)
+        ├── SyncArchiveIndex_Core.h          # table layout, side index, fast paths mirroring vanilla instruction by instruction
+        └── SyncArchiveIndex_Targets.h       # RVA + byte-hash tables for DX11 / DX12
 ```
 
 ---
@@ -98,6 +108,7 @@ UnlockModelLimit: exe image = DX12
 [DX12] hooks installed: %d/2
 UnlockModelLimit[DX12]: installed (%zu patches)
 [ModConfig] registered; dir=...\ModConfigs
+[SyncArchiveIndex] active on CivilizationVI_DX12.exe: FGameSyncManager::Register 0x7f77c0 / Unregister 0x7f9200 hooked, 11 ranges verified; Verify=0 Audit=1 / 已生效
 ```
 
 > `%d` / `%zu` are runtime values inside format strings, not fixed numbers; the set of hook sites varies with the exe version.
