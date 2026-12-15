@@ -104,6 +104,9 @@
 		<ClInclude Include="BugFix\UnitDamageCap\UnitDamageCap.h" />
 		<ClInclude Include="BugFix\TerrainTypeRefresh\TerrainTypeRefresh.h" />
 		<ClInclude Include="BugFix\PeaceOnElimination\PeaceOnElimination.h" />
+		<ClInclude Include="NewFeature\Performance\CityPlotScan\CityPlotScan.h" />
+		<ClInclude Include="NewFeature\Performance\CityPlotScan\CityPlotScan_Core.h" />
+		<ClInclude Include="NewFeature\Performance\CityPlotScan\CityPlotScan_Targets.h" />
 		<ClInclude Include="NewFeature\LuaAPI\GreatWorkAPI\GreatWorkAPI.h" />
 		<ClInclude Include="NewFeature\LuaAPI\ModifierManagerAPI\ModifierManagerAPI.h" />
 		<ClInclude Include="NewFeature\LuaAPI\UnitLevelAPI\UnitLevelAPI.h" />
@@ -128,6 +131,7 @@
 		<ClCompile Include="BugFix\UnitDamageCap\UnitDamageCap.cpp" />
 		<ClCompile Include="BugFix\TerrainTypeRefresh\TerrainTypeRefresh.cpp" />
 		<ClCompile Include="BugFix\PeaceOnElimination\PeaceOnElimination.cpp" />
+		<ClCompile Include="NewFeature\Performance\CityPlotScan\CityPlotScan.cpp" />
 		<ClCompile Include="NewFeature\LuaAPI\GreatWorkAPI\GreatWorkAPI.cpp" />
 		<ClCompile Include="NewFeature\LuaAPI\ModifierManagerAPI\ModifierManagerAPI.cpp" />
 		<ClCompile Include="NewFeature\LuaAPI\UnitLevelAPI\UnitLevelAPI.cpp" />
