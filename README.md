@@ -27,7 +27,7 @@
 
 | 工程 | 说明 |
 | --- | --- |
-| [Civ6BasePlugin_GameCore](recipes/GameCore/Civ6BasePlugin_GameCore/README.md) | 基础插件集。**修 9 个原版缺陷**（巨作分配卡顿 / 巨作类型与槽位无法新增 / 产出加成不叠加 / 改巨作槽数会吞掉已放置的巨作 / 巨作不触发挂载的 Modifier / `InitUnitValidAdjacentHex` 返回 nil / 单位血量超 100 打不死 / 击败对手结束战争时和平类 Requirement 不刷新 / `SetTerrainType` 后 3D 地形不刷新**（开发中）**）+ **补 3 组 Lua 接口**（巨作 / 修饰符 / 单位等级）+ **2 个自定义 Requirement**（玩家属性阈值 / 地块道路类型）+ **1 个自定义 Effect**（`EFFECT_ADJUST_PLOT_PROPERTY`）+ **1 项性能优化**（`CityPlotScan`：地块变化时"城市拥有已改良资源"条件不再逐格扫全图，后期过回合变快） |
+| [Civ6BasePlugin_GameCore](recipes/GameCore/Civ6BasePlugin_GameCore/README.md) | 基础插件集。**修 9 个原版缺陷**（巨作分配卡顿 / 巨作类型与槽位无法新增 / 产出加成不叠加 / 改巨作槽数会吞掉已放置的巨作 / 巨作不触发挂载的 Modifier / `InitUnitValidAdjacentHex` 返回 nil / 单位血量超 100 打不死 / 击败对手结束战争时和平类 Requirement 不刷新 / `SetTerrainType` 后 3D 地形不刷新**（开发中）**）+ **补 3 组 Lua 接口**（巨作 / 修饰符 / 单位等级）+ **2 个自定义 Requirement**（玩家属性阈值 / 地块道路类型）+ **1 个自定义 Effect**（`EFFECT_ADJUST_PLOT_PROPERTY`）+ **1 项性能优化**（`CityPlotScan`：地块变化时"城市拥有已改良资源"条件不再逐格扫全图，后期过回合变快）+ **1 项规则调整**（`PolicyObsolescenceTiming`：回合开始时过期的政策卡改到本回合城市和单位结算之后才移除；可选游戏设置：回合中途完成市政时立即移除，默认关） |
 | [FourRing](recipes/GameCore/FourRing/README.md) | 最小实战 hook：`ComputePlotsFromRadius` 固定返回 43（调用点再加 18 得 61），验证按名取符号 + `InstallHook` |
 
 > 目录里每个工程都带 `README.md`，讲清楚它改了什么、怎么定位目标、踩过哪些坑。上表的链接直达。
@@ -165,6 +165,6 @@ tools/                构建 / 校验 / 部署脚本
 | 贡献者 | 负责的功能 |
 | --- | --- |
 | [Aws63140](https://github.com/Aws63140) | `Player:GetGovernors():SetAvailableGovPoints(n)`（[GovernorAPI](recipes/GameCore/Civ6BasePlugin_GameCore/dll/APIExtension/GovernorAPI/README.md)）<br>`Plot:ChangeAppeal(n)`（[PlotAPI](recipes/GameCore/Civ6BasePlugin_GameCore/dll/APIExtension/PlotAPI/README.md)） |
-| [bingyang1132](https://github.com/bingyang1132) | SyncArchiveIndex、CityPlotScan（移植自 [civ6-performance](https://github.com/bingyang1132/civ6-performance)） |
+| [bingyang1132](https://github.com/bingyang1132) | SyncArchiveIndex、CityPlotScan（移植自 [civ6-performance](https://github.com/bingyang1132/civ6-performance)）<br>PolicyObsolescenceTiming |
 | [sociometry](https://github.com/sociometry) | 自定义 Requirement（`REQUIREMENT_PLAYER_PROPERTY_MATCHES` / `REQUIREMENT_PLOT_ROUTE_TYPE_MATCHES`）<br>自定义 Effect（`EFFECT_ADJUST_PLOT_PROPERTY`）<br>[FourRing](recipes/GameCore/FourRing/README.md) 工程<br>见 [GameplayExtension](recipes/GameCore/Civ6BasePlugin_GameCore/dll/GameplayExtension/) |
 | [Sumcam-L](https://github.com/Sumcam-L) | GreatWorkAPI、ModifierManagerAPI、UnitLevelAPI、7 个巨作/单位相关 BugFix |

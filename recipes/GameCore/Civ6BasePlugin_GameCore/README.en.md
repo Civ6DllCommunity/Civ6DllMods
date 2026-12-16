@@ -41,6 +41,12 @@ Every module has its own README explaining which defect it fixes, how it is loca
 | [GovernorAPI](dll/APIExtension/GovernorAPI/README.md) | `Player:GetGovernors():SetAvailableGovPoints(n)` |
 | [PlotAPI](dll/APIExtension/PlotAPI/README.md) | `Plot:ChangeAppeal(n)` (accumulating delta, real data untouched) |
 
+### NewFeature / GameRule — Game rule changes (these change game results)
+
+| Module | What it changes |
+| --- | --- |
+| [PolicyObsolescenceTiming](dll/NewFeature/GameRule/PolicyObsolescenceTiming/README.en.md) | Policy cards made obsolete at turn start are removed after this turn's cities and units have been processed (default); optional game setting: remove them at once when a civic is completed mid-turn (off by default) |
+
 ### GameplayExtension — Adding game objects the engine does not originally have
 
 | Module | What it registers |
@@ -69,6 +75,8 @@ When a bare RVA does not match between the symbol DB and the current image, it i
 > `E9 xx xx xx xx`; in that case "comparing the original entry bytes" necessarily fails, and the
 > failure reason cannot be distinguished from "the game updated".
 > For the relevant conditions and exceptions see [Plugin development guide §5.9](../../../docs/PLUGIN_GUIDE.md).
+
+**Exception: PolicyObsolescenceTiming.** It hooks five function entries: first the raw RVA of this build via `ResolveByRvaEx(..., kSectionImage)`, then, if the bytes differ, `HookRva` (loader remapping); either way it hooks only when the entry bytes match. A mismatch turns off only this module (or its optional part) and is logged. An entry already hooked by another plugin could not take a second hook from the loader anyway. See [PolicyObsolescenceTiming](dll/NewFeature/GameRule/PolicyObsolescenceTiming/README.en.md).
 
 Symbol names always use the **demangled** form (looked up in reverse with `tools/rva_to_symbol.exe`), which reads best:
 
@@ -107,6 +115,7 @@ recipes/GameCore/Civ6BasePlugin_GameCore/
     ├── include/asmjit/                      # vendored asmjit (used only by UnitDamageCap)
     ├── lib/asmjit.lib
     ├── Common/GameCoreResolve.h             # compatible address resolution (symbol name main path + AOB fallback)
+    ├── NewFeature/GameRule/PolicyObsolescenceTiming/ + README.md   # game rule changes (change game results)
     ├── BugFix/
     │   ├── GreatWorkOptimizer/    + README.md
     │   ├── GreatWorkTypeLookup/   + README.md
@@ -162,6 +171,7 @@ Civ6BasePlugin_GameCore: OnLoad
 [GreatWorkModifierAttach] active: great works from Great Person now fire GreatWorkAdded
 [InitUnitReturn] active: InitUnitValidAdjacentHex now returns the unit instance
 [UnitDamageCap] hooked SetDamage+0x27; Range upper bound now Unit::GetMaxDamage() (detour=NNN bytes, orig=0x...)
+[PolicyObsolescenceTiming] active: obsolete policy cards are removed after turn processing (timing=before post-units signal); immediate removal on mid-turn civic completion: available (game setup option, default off)
 [GreatWorkAPI] symbols ok; GreatWorkManager.AddGreatWork/AddGreatWorkToCity/RemoveGreatWork registered
 [ModifierManager] unit-method inject: reg=1 pushed=1 (unit:AttachModifierByID(id))
 [UnitLevelAPI] experience-method inject: reg=1 pushed=1 (unit:GetExperience():SetLevel(n))

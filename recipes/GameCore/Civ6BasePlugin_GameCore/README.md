@@ -41,6 +41,12 @@ Civilization VI 的 **GameCore 生命周期插件工程**，跑在 [Civ6DllLoade
 | [GovernorAPI](dll/NewFeature/LuaAPI/GovernorAPI/README.md) | `Player:GetGovernors():SetAvailableGovPoints(n)` |
 | [PlotAPI](dll/NewFeature/LuaAPI/PlotAPI/README.md) | `Plot:ChangeAppeal(n)`（累加增量，不改真实数据） |
 
+### NewFeature / GameRule —— 调整游戏规则（会改变对局结果）
+
+| 模块 | 调整什么 |
+| --- | --- |
+| [PolicyObsolescenceTiming](dll/NewFeature/GameRule/PolicyObsolescenceTiming/README.md) | 回合开始时过期的政策卡改到本回合城市和单位结算之后才移除（默认）；可选游戏设置：回合中途完成市政时立即移除（默认关） |
+
 ### NewFeature / Requirement —— 新增引擎本来没有的判断条件
 
 | 模块 | 注册什么 |
@@ -76,6 +82,8 @@ Civilization VI 的 **GameCore 生命周期插件工程**，跑在 [Civ6DllLoade
 > **不做函数序言校验**（Prologue Check）。函数入口会被别的插件 hook 改写成
 > `E9 xx xx xx xx`，此时「比对原始入口字节」必然失败，而失败原因与「游戏更新」无法区分。
 > 相关条件与例外见 [插件开发指南 §5.9](../../../docs/PLUGIN_GUIDE.md)。
+
+**例外：PolicyObsolescenceTiming。** 它在五个函数入口挂钩，先用 `ResolveByRvaEx(..., kSectionImage)` 取本构建的原始 RVA、不符再用 `HookRva` 走 Loader 重映射，两条路都要求入口字节相符才挂钩；不符只关掉本模块（或其可选部分）并写日志。入口已被别的插件挂钩时 Loader 本来也不接受第二个钩子。详见 [PolicyObsolescenceTiming](dll/NewFeature/GameRule/PolicyObsolescenceTiming/README.md)。
 
 符号名一律用 **demangled** 形式（`tools/rva_to_symbol.exe` 反查得到），可读性最好：
 
@@ -131,6 +139,8 @@ recipes/GameCore/Civ6BasePlugin_GameCore/
         │   ├── UnitLevelAPI/          + README.md
         │   ├── GovernorAPI/           + README.md
         │   └── PlotAPI/               + README.md
+        ├── GameRule/                        # 调整游戏规则（会改变对局结果）
+        │   └── PolicyObsolescenceTiming/ + README.md
         ├── Requirement/                     # 自定义 Requirement（判断条件）
         │   ├── PlayerPropertyMatches.{h,cpp}
         │   ├── PlotRouteTypeMatches.{h,cpp}
@@ -176,6 +186,7 @@ Civ6BasePlugin_GameCore: OnLoad
 [GreatWorkModifierAttach] active: great works from Great Person now fire GreatWorkAdded
 [InitUnitReturn] active: InitUnitValidAdjacentHex now returns the unit instance
 [UnitDamageCap] hooked SetDamage+0x27; Range upper bound now Unit::GetMaxDamage() (detour=NNN bytes, orig=0x...)
+[PolicyObsolescenceTiming] active: obsolete policy cards are removed after turn processing (timing=before post-units signal); immediate removal on mid-turn civic completion: available (game setup option, default off)
 [GreatWorkAPI] symbols ok; GreatWorkManager.AddGreatWork/AddGreatWorkToCity/RemoveGreatWork registered
 [ModifierManager] unit-method inject: reg=1 pushed=1 (unit:AttachModifierByID(id))
 [UnitLevelAPI] experience-method inject: reg=1 pushed=1 (unit:GetExperience():SetLevel(n))

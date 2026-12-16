@@ -19,6 +19,16 @@
             </Properties>
             <File>Data/Config.sql</File>
         </UpdateDatabase>
+        <!-- 游戏设置界面里的开关（各模块的可选行为）及其文本 -->
+        <UpdateDatabase id="GameSetup">
+            <Properties>
+                <LoadOrder>110</LoadOrder>
+            </Properties>
+            <File>Data/GameSetup.sql</File>
+        </UpdateDatabase>
+        <UpdateText id="GameSetupText">
+            <File>Text/GameSetup_Text.xml</File>
+        </UpdateText>
     </FrontEndActions>
     <InGameActions>
         <UpdateDatabase id="Gameplay">
@@ -30,6 +40,13 @@
         <ImportFiles id="EffectsScript">
             <File>Script/Effects.lua</File>
         </ImportFiles>
+        <!-- 把游戏设置里的开关传给插件（每次进入对局 / 读档运行一次） -->
+        <AddGameplayScripts id="GameSetupBridge">
+            <File>Script/GameSetupBridge.lua</File>
+        </AddGameplayScripts>
+        <UpdateText id="GameSetupTextInGame">
+            <File>Text/GameSetup_Text.xml</File>
+        </UpdateText>
     </InGameActions>
     <Files>
         <File>Binaries/Win64/GameCore_XP2_Shell_FinalRelease.dll</File>
@@ -38,5 +55,8 @@
         <File>Data/Config.sql</File>
         <File>Data/Gameplay.sql</File>
         <File>Script/Effects.lua</File>
+        <File>Data/GameSetup.sql</File>
+        <File>Script/GameSetupBridge.lua</File>
+        <File>Text/GameSetup_Text.xml</File>
     </Files>
 </Mod>
