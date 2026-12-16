@@ -21,6 +21,9 @@
 		<Filter Include="NewFeature\Effect">
 			<UniqueIdentifier>{B2D5F9A3-4E7C-4A38-8F16-6C3E9A2B7D54}</UniqueIdentifier>
 		</Filter>
+		<Filter Include="NewFeature\GameRule">
+			<UniqueIdentifier>{7E41C0B5-2D93-4F6A-8C1E-5A9B3D7F0E26}</UniqueIdentifier>
+		</Filter>
 		<Filter Include="NewFeature\Requirement">
 			<UniqueIdentifier>{C3E6AB04-5F8D-4B49-9A27-8D4F0B3C8E65}</UniqueIdentifier>
 		</Filter>
@@ -76,6 +79,12 @@
 		</ClInclude>
 		<ClInclude Include="NewFeature\Effect\TriggerEventEffect\TriggerEventEffect.h">
 			<Filter>NewFeature\Effect</Filter>
+		</ClInclude>
+		<ClInclude Include="NewFeature\GameRule\PolicyObsolescenceTiming\PolicyObsolescenceTiming.h">
+			<Filter>NewFeature\GameRule</Filter>
+		</ClInclude>
+		<ClInclude Include="NewFeature\GameRule\PolicyObsolescenceTiming\PolicyObsolescenceTiming_Targets.h">
+			<Filter>NewFeature\GameRule</Filter>
 		</ClInclude>
 		<ClInclude Include="NewFeature\Requirement\PlayerPropertyMatches.h">
 			<Filter>NewFeature\Requirement</Filter>
@@ -142,6 +151,9 @@
 		</ClCompile>
 		<ClCompile Include="NewFeature\Effect\TriggerEventEffect\TriggerEventEffect.cpp">
 			<Filter>NewFeature\Effect</Filter>
+		</ClCompile>
+		<ClCompile Include="NewFeature\GameRule\PolicyObsolescenceTiming\PolicyObsolescenceTiming.cpp">
+			<Filter>NewFeature\GameRule</Filter>
 		</ClCompile>
 		<ClCompile Include="NewFeature\Requirement\PlayerPropertyMatches.cpp">
 			<Filter>NewFeature\Requirement</Filter>

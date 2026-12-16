@@ -111,6 +111,8 @@
 		<ClInclude Include="NewFeature\LuaAPI\PlotAPI\PlotAPI.h" />
 		<ClInclude Include="NewFeature\Effect\AdjustPlotPropertyEffect\AdjustPlotPropertyEffect.h" />
 		<ClInclude Include="NewFeature\Effect\TriggerEventEffect\TriggerEventEffect.h" />
+		<ClInclude Include="NewFeature\GameRule\PolicyObsolescenceTiming\PolicyObsolescenceTiming.h" />
+		<ClInclude Include="NewFeature\GameRule\PolicyObsolescenceTiming\PolicyObsolescenceTiming_Targets.h" />
 		<ClInclude Include="NewFeature\Requirement\PlayerPropertyMatches.h" />
 		<ClInclude Include="NewFeature\Requirement\PlotRouteTypeMatches.h" />
 		<ClInclude Include="NewFeature\Requirement\SmokeRequirement.h" />
@@ -135,6 +137,7 @@
 		<ClCompile Include="NewFeature\LuaAPI\PlotAPI\PlotAPI.cpp" />
 		<ClCompile Include="NewFeature\Effect\AdjustPlotPropertyEffect\AdjustPlotProperty.cpp" />
 		<ClCompile Include="NewFeature\Effect\TriggerEventEffect\TriggerEventEffect.cpp" />
+		<ClCompile Include="NewFeature\GameRule\PolicyObsolescenceTiming\PolicyObsolescenceTiming.cpp" />
 		<ClCompile Include="NewFeature\Requirement\SmokeRequirement.cpp" />
 		<ClCompile Include="NewFeature\Requirement\PlayerPropertyMatches.cpp" />
 		<ClCompile Include="NewFeature\Requirement\PlotRouteTypeMatches.cpp" />
