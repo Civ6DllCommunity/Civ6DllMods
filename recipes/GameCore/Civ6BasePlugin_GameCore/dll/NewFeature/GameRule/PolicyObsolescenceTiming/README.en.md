@@ -11,6 +11,8 @@ A game setting (off by default) additionally removes obsolete cards at once when
 
 It **changes game results**, so it is not a BugFix; it lives in a new NewFeature folder, `GameRule/` (modules that change a game rule or processing order).
 
+**Credit**: this feature (postponed removal at turn start, optional immediate removal mid-turn) was first implemented by the Workshop mod [PolicyObsolescenceTweaks](https://steamcommunity.com/sharedfiles/filedetails/?id=3673097433) (c6se). This module's hook sites follow it. The code was written independently from the game's own machine code and contains none of its code or binaries. c6se mods and Civ6DllLoader cannot be active together; this module is the version for Civ6DllLoader users.
+
 ## Behaviour
 
 | | When | Switch |

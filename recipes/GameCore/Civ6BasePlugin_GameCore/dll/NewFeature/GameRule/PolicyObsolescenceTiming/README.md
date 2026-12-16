@@ -10,6 +10,8 @@
 
 **会改变对局结果**，所以不放在 BugFix，而是放在 NewFeature 下新开的 `GameRule/`（改变游戏规则或结算时机的模块）。
 
+**致谢**：这个功能（回合开始时延后移除、可选的回合中途立即移除）最早由工坊模组 [PolicyObsolescenceTweaks](https://steamcommunity.com/sharedfiles/filedetails/?id=3673097433)（c6se 版）实现，本模块的挂钩位置参考了它。代码依据游戏自身的机器码独立编写，不含它的任何代码或二进制。c6se 模组和 Civ6DllLoader 不能同时生效，本模块是给 Civ6DllLoader 用户的版本。
+
 ## 行为
 
 | | 何时生效 | 开关 |
