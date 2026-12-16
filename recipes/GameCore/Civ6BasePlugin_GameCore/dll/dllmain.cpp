@@ -29,6 +29,7 @@
 #include "NewFeature/LuaAPI/UnitLevelAPI/UnitLevelAPI.h"
 #include "NewFeature/LuaAPI/GovernorAPI/GovernorAPI.h"
 #include "NewFeature/LuaAPI/PlotAPI/PlotAPI.h"
+#include "NewFeature/Performance/CityPlotScan/CityPlotScan.h"
 #include "Civ6SDK/Core/Init.h"
 #include "Civ6SDK/GameCore/Effects/Objects.h"
 
@@ -106,6 +107,11 @@ extern "C" __declspec(dllexport) int OnLoad(HookContext* ctx) {
 	GovernorAPI_Init(api);
 	PlotAPI_Init(api);
 
+	// ---- NewFeature / Performance ----
+	// CityPlotScan 自己检查 Patch / Unpatch / IsImageLoaded（不在上面的主依赖里）：
+	// 缺入口或字节核对失败只关掉本模块。
+	CityPlotScan_Init(api);
+
 	// ---- NewFeature / Requirement + Effect ----
 	// 两个自定义 Requirement + 两个自定义 Effect。互不依赖，任一失败不影响其它。
 	//
@@ -139,6 +145,8 @@ extern "C" __declspec(dllexport) void OnUnload() {
 	UnitLevelAPI_Shutdown();
 	GovernorAPI_Shutdown();
 	PlotAPI_Shutdown();
+	// 还原 OnPlotChanged 调用点并释放近端桩（Loader 不回滚补丁，见 CityPlotScan.cpp）。
+	CityPlotScan_Shutdown();
 	CustomRequirement_ShutdownPlayerProperty();
 	CustomRequirement_ShutdownPlotRoute();
 	// CustomRequirement_ShutdownSmoke();   // 与上面的 _InitSmoke 一同停用

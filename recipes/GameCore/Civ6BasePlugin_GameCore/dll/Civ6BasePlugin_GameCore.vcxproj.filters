@@ -24,6 +24,9 @@
 		<Filter Include="NewFeature\Requirement">
 			<UniqueIdentifier>{C3E6AB04-5F8D-4B49-9A27-8D4F0B3C8E65}</UniqueIdentifier>
 		</Filter>
+		<Filter Include="NewFeature\Performance">
+			<UniqueIdentifier>{168DE01C-C2C7-4C72-B59A-E3ECC478393C}</UniqueIdentifier>
+		</Filter>
 		<Filter Include="Common">
 			<UniqueIdentifier>{9B2E6D53-7A4C-4E19-8F60-3C1D5B7A2E48}</UniqueIdentifier>
 		</Filter>
@@ -55,6 +58,15 @@
 		</ClInclude>
 		<ClInclude Include="BugFix\PeaceOnElimination\PeaceOnElimination.h">
 			<Filter>BugFix</Filter>
+		</ClInclude>
+		<ClInclude Include="NewFeature\Performance\CityPlotScan\CityPlotScan.h">
+			<Filter>NewFeature\Performance</Filter>
+		</ClInclude>
+		<ClInclude Include="NewFeature\Performance\CityPlotScan\CityPlotScan_Core.h">
+			<Filter>NewFeature\Performance</Filter>
+		</ClInclude>
+		<ClInclude Include="NewFeature\Performance\CityPlotScan\CityPlotScan_Targets.h">
+			<Filter>NewFeature\Performance</Filter>
 		</ClInclude>
 		<ClInclude Include="NewFeature\LuaAPI\GreatWorkAPI\GreatWorkAPI.h">
 			<Filter>NewFeature\LuaAPI</Filter>
@@ -121,6 +133,9 @@
 		</ClCompile>
 		<ClCompile Include="BugFix\PeaceOnElimination\PeaceOnElimination.cpp">
 			<Filter>BugFix</Filter>
+		</ClCompile>
+		<ClCompile Include="NewFeature\Performance\CityPlotScan\CityPlotScan.cpp">
+			<Filter>NewFeature\Performance</Filter>
 		</ClCompile>
 		<ClCompile Include="NewFeature\LuaAPI\GreatWorkAPI\GreatWorkAPI.cpp">
 			<Filter>NewFeature\LuaAPI</Filter>
