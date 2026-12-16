@@ -58,6 +58,12 @@ Every module has its own README explaining which defect it fixes, how it is loca
 > Both of them have to inject custom objects into the `GameEffects` registry, so they are grouped under the same `GameplayExtension`.
 > The accompanying SQL example is in `Civ6Mod/Data/Gameplay.sql`.
 
+### NewFeature / Performance — Performance optimizations
+
+| Module | What it speeds up |
+| --- | --- |
+| [CityPlotScan](dll/NewFeature/Performance/CityPlotScan/README.en.md) | Whenever any plot changes owner or improvement, every "city has an improved resource" requirement scans the whole map; late-game turns slow down noticeably |
+
 ---
 
 ## Compatible address resolution
@@ -83,6 +89,10 @@ tools\rva_to_symbol.exe -gamecore 0x3A5A60 --demangled
 **Exception**: targets that have overloads or template instantiations keep **mangled** names. For those, the symbol DB only gives pure ordinals such as `_1` / `_2` / `_26`
 (`MakeObject_10` gives no hint at all that it is the one taking `Unit`), whereas the decorated name is instead more readable and also more stable.
 The "Targets" table in each module README annotates entry by entry whether an AOB is carried and which symbol form is used.
+
+**Exception: CityPlotScan.** It changes a call **inside** `OnPlotChanged`, and SymbolMatch only corrects function entries,
+so it takes the raw RVAs of this build with `ResolveByRvaEx(..., kSectionImage)` and confirms them with whole-range byte and rel32 checks (any mismatch: no patch).
+An entry it checks that another plugin has hooked (`E9` + matching following bytes) does not stop it, because it hooks no entry. See [CityPlotScan](dll/NewFeature/Performance/CityPlotScan/README.en.md).
 
 ### Uniqueness of the AOB fallback
 
@@ -116,12 +126,15 @@ recipes/GameCore/Civ6BasePlugin_GameCore/
     │   ├── UnitDamageCap/         + README.md
     │   ├── TerrainTypeRefresh/    + README.md
     │   └── PeaceOnElimination/    + README.md
-    └── APIExtension/
-        ├── GreatWorkAPI/          + README.md
-        ├── ModifierManagerAPI/    + README.md
-        ├── UnitLevelAPI/          + README.md
-        ├── GovernorAPI/           + README.md
-        └── PlotAPI/               + README.md
+    ├── APIExtension/
+    │   ├── GreatWorkAPI/          + README.md
+    │   ├── ModifierManagerAPI/    + README.md
+    │   ├── UnitLevelAPI/          + README.md
+    │   ├── GovernorAPI/           + README.md
+    │   └── PlotAPI/               + README.md
+    └── NewFeature/
+        └── Performance/                     # performance optimizations (implementation only, same results)
+            └── CityPlotScan/          + README.md
 ```
 
 ---
@@ -164,6 +177,7 @@ Civ6BasePlugin_GameCore: OnLoad
 [UnitLevelAPI] experience-method inject: reg=1 pushed=1 (unit:GetExperience():SetLevel(n))
 [GovernorAPI] active: SetAvailableGovPoints pushed=1
 [PlotAPI] active: ChangeAppeal pushed=1
+[CityPlotScan] loaded: OnPlotChanged call site 0x9684a9 -> filtered GetPurchasedPlots: on; turn numbers verified; one row per turn below
 Civ6BasePlugin_GameCore: loaded
 ```
 

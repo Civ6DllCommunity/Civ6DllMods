@@ -66,6 +66,12 @@ Civilization VI 的 **GameCore 生命周期插件工程**，跑在 [Civ6DllLoade
 > 两者都往 `GameEffects` 的注册表里注入自定义对象，所以同属 `NewFeature`，但按职责分成
 > `Requirement/` 与 `Effect/` 两个子目录。配套 SQL 示范在 `Civ6Mod/Data/Gameplay.sql`。
 
+### NewFeature / Performance —— 性能优化
+
+| 模块 | 优化什么 |
+| --- | --- |
+| [CityPlotScan](dll/NewFeature/Performance/CityPlotScan/README.md) | 任何一格换主人或改良时，"城市拥有已改良的某资源"条件都把全图逐格扫一遍，后期过回合明显变慢 |
+
 ---
 
 ## 兼容性取址
@@ -90,6 +96,10 @@ tools\rva_to_symbol.exe -gamecore 0x3A5A60 --demangled
 **例外**：有重载或模板实例的目标保持 **mangled**。符号库对它们只给 `_1` / `_2` / `_26`
 这种纯序号（`MakeObject_10` 完全看不出是收 `Unit` 的那个），修饰名反而更可读、也更稳定。
 各模块 README 的「目标」表里逐条标注了带不带 AOB、用哪种符号形式。
+
+**例外：CityPlotScan。** 它改的是 `OnPlotChanged` 函数**内部**的一条 call，SymbolMatch 只能矫正函数入口，
+所以用 `ResolveByRvaEx(..., kSectionImage)` 取本构建的原始 RVA，再用整段字节 + rel32 核对确认（任何一项不符就不打补丁）。
+它核对的入口被别人挂钩（`E9` + 后续字节相符）时照常工作，因为它不在入口上挂钩。详见 [CityPlotScan](dll/NewFeature/Performance/CityPlotScan/README.md)。
 
 ### AOB 兜底的唯一性
 
@@ -135,9 +145,11 @@ recipes/GameCore/Civ6BasePlugin_GameCore/
         │   ├── PlayerPropertyMatches.{h,cpp}
         │   ├── PlotRouteTypeMatches.{h,cpp}
         │   └── SmokeRequirement.{h,cpp}     # 新模板参考实现
-        └── Effect/                          # 自定义 Effect（生效动作）
-            ├── AdjustPlotPropertyEffect/ + README.md
-            └── TriggerEventEffect/    + README.md （开发中）
+        ├── Effect/                          # 自定义 Effect（生效动作）
+        │   ├── AdjustPlotPropertyEffect/ + README.md
+        │   └── TriggerEventEffect/    + README.md （开发中）
+        └── Performance/                     # 性能优化（只改实现，不改结果）
+            └── CityPlotScan/          + README.md
 ```
 
 ---
@@ -180,6 +192,7 @@ Civ6BasePlugin_GameCore: OnLoad
 [UnitLevelAPI] experience-method inject: reg=1 pushed=1 (unit:GetExperience():SetLevel(n))
 [GovernorAPI] active: SetAvailableGovPoints pushed=1
 [PlotAPI] active: ChangeAppeal pushed=1
+[CityPlotScan] loaded: OnPlotChanged call site 0x9684a9 -> filtered GetPurchasedPlots: on; turn numbers verified; one row per turn below
 Civ6BasePlugin_GameCore: loaded
 ```
 

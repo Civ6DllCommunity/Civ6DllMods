@@ -9,6 +9,7 @@
 #include "BugFix/TerrainRebake/TerrainRebake.h"
 #include "BugFix/UnlockModelLimit/UnlockModelLimit.h"
 #include "NewFeature/LuaAPI/ModConfig/ModConfig.h"
+#include "NewFeature/Performance/SyncArchiveIndex/SyncArchiveIndex.h"
 
 extern "C" __declspec(dllexport) int OnLoad(HookContext* ctx) {
 	// ABI 防御（docs/PLUGIN_GUIDE.md §3.1）
@@ -61,6 +62,10 @@ extern "C" __declspec(dllexport) int OnLoad(HookContext* ctx) {
 	} else {
 		api->Log("%s", "ModConfig: required lua entries missing - module disabled");
 	}
+
+	// NewFeature / Performance —— 同步表登记/注销提速：只用 Log / GetImageInfo / InstallHook（上面已 RequireAll）；
+	// 字节核对不过或挂钩被拒时只写日志、本模块不生效。
+	SyncArchiveIndex_Init(api);
 
 	UnlockModelLimit_Init(api);
 	// TerrainRebake 暂时停用（见 TerrainRebake.h 顶部的开关说明）。

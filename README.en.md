@@ -19,13 +19,13 @@ Plugins fall into two categories by lifecycle; **both the deployment directory a
 
 | Project | Description |
 | --- | --- |
-| [Civ6BasePlugin](recipes/Global/Civ6BasePlugin/README.md) | Base plugin set. `UnlockModelLimit` removes the engine's model / material count limits, enabling larger mod setups; `ModConfig` gives mod authors Lua interfaces for reading and writing configuration |
+| [Civ6BasePlugin](recipes/Global/Civ6BasePlugin/README.md) | Base plugin set. `UnlockModelLimit` removes the engine's model / material count limits, enabling larger mod setups; `ModConfig` gives mod authors Lua interfaces for reading and writing configuration; plus **1 performance optimization** (`SyncArchiveIndex`: removes the quadratic lookups in the sync-object registration table, so save loading, turns and quitting to the main menu are faster) |
 
 ### GameCore domain
 
 | Project | Description |
 | --- | --- |
-| [Civ6BasePlugin_GameCore](recipes/GameCore/Civ6BasePlugin_GameCore/README.md) | Base plugin set. **Fixes 9 vanilla defects** (Great Work assignment stutter / Great Work types and slots cannot be added / yield bonuses do not stack / changing Great Work slot counts swallows already-placed Great Works / Great Works do not trigger attached Modifiers / `InitUnitValidAdjacentHex` returns nil / units with more than 100 HP cannot be killed / peace Requirements never refresh when a war ends by elimination / `SetTerrainType` does not refresh the 3D terrain **(work in progress)**) + **adds 3 groups of Lua interfaces** (Great Works / Modifiers / unit levels) + **2 custom Requirements** (player property threshold / plot road type) + **1 custom Effect** (`EFFECT_ADJUST_PLOT_PROPERTY`) |
+| [Civ6BasePlugin_GameCore](recipes/GameCore/Civ6BasePlugin_GameCore/README.md) | Base plugin set. **Fixes 9 vanilla defects** (Great Work assignment stutter / Great Work types and slots cannot be added / yield bonuses do not stack / changing Great Work slot counts swallows already-placed Great Works / Great Works do not trigger attached Modifiers / `InitUnitValidAdjacentHex` returns nil / units with more than 100 HP cannot be killed / peace Requirements never refresh when a war ends by elimination / `SetTerrainType` does not refresh the 3D terrain **(work in progress)**) + **adds 3 groups of Lua interfaces** (Great Works / Modifiers / unit levels) + **2 custom Requirements** (player property threshold / plot road type) + **1 custom Effect** (`EFFECT_ADJUST_PLOT_PROPERTY`) + **1 performance optimization** (`CityPlotScan`: "city has an improved resource" requirements no longer scan the whole map on every plot change, so late-game turns are faster) |
 | [FourRing](recipes/GameCore/FourRing/README.md) | The smallest real hook: makes `ComputePlotsFromRadius` always return 43 (the call site adds 18 to get 61), demonstrating symbol lookup by name + `InstallHook` |
 
 > Every project directory carries a `README.md` explaining what it changes, how the target was located, and which pitfalls were hit. The table links go straight there.
@@ -133,5 +133,6 @@ tools/                build / verify / deploy scripts
 | Contributor | What they built |
 | --- | --- |
 | [Aws63140](https://github.com/Aws63140) | `Player:GetGovernors():SetAvailableGovPoints(n)` ([GovernorAPI](recipes/GameCore/Civ6BasePlugin_GameCore/dll/APIExtension/GovernorAPI/README.md))<br>`Plot:ChangeAppeal(n)` ([PlotAPI](recipes/GameCore/Civ6BasePlugin_GameCore/dll/APIExtension/PlotAPI/README.md)) |
+| [bingyang1132](https://github.com/bingyang1132) | SyncArchiveIndex, CityPlotScan (ported from [civ6-performance](https://github.com/bingyang1132/civ6-performance)) |
 | [sociometry](https://github.com/sociometry) | Custom Requirements (`REQUIREMENT_PLAYER_PROPERTY_MATCHES` / `REQUIREMENT_PLOT_ROUTE_TYPE_MATCHES`)<br>Custom Effect (`EFFECT_ADJUST_PLOT_PROPERTY`)<br>The [FourRing](recipes/GameCore/FourRing/README.md) project<br>See [GameplayExtension](recipes/GameCore/Civ6BasePlugin_GameCore/dll/GameplayExtension/) |
 | [Sumcam-L](https://github.com/Sumcam-L) | GreatWorkAPI, ModifierManagerAPI, UnitLevelAPI, and the seven Great Work / unit bug fixes |

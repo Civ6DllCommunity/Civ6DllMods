@@ -30,6 +30,12 @@ Civilization VI 的「基础插件集」Global 侧，跑在 [Civ6DllLoader] runt
 | --- | --- |
 | [ModConfig](dll/NewFeature/LuaAPI/ModConfig/README.md) | 一组开箱即用的键值持久化 Lua API，用来保存玩家设置与进度数据 |
 
+### NewFeature / Performance —— 性能优化
+
+| 模块 | 优化什么 |
+| --- | --- |
+| [SyncArchiveIndex](dll/NewFeature/Performance/SyncArchiveIndex/README.md) | 修改器一多，同步对象登记表退化成一条几万长的链表，读档、过回合、退回主菜单都被平方级查找拖慢（实测读档 143 s → 79 s） |
+
 ---
 
 ## 目录结构
@@ -56,11 +62,15 @@ recipes/Global/Civ6BasePlugin/
     │   ├── TerrainRebake.cpp                # 材质槽改写；由 GameCore 侧 TerrainTypeRefresh 触发
     │   ├── TerrainElemWindow*.h             # 地形元素窗口（平原 / 雪地）
     │   └── TerrainHillsNoise.h
-    └── NewFeature/LuaAPI/ModConfig/         + README.md
-        ├── MiniJson.h                       # 极简 JSON 容器 / 解析 / 序列化
-        ├── ModConfigCore.h                  # 文件 IO + Lua 绑定（header-only）
-        ├── ModConfig.h
-        └── ModConfig.cpp                    # 入口：挂到引擎主 state
+    ├── NewFeature/LuaAPI/ModConfig/         + README.md
+    │   ├── MiniJson.h                       # 极简 JSON 容器 / 解析 / 序列化
+    │   ├── ModConfigCore.h                  # 文件 IO + Lua 绑定（header-only）
+    │   ├── ModConfig.h
+    │   └── ModConfig.cpp                    # 入口：挂到引擎主 state
+    └── NewFeature/Performance/SyncArchiveIndex/ + README.md
+        ├── SyncArchiveIndex.h / .cpp        # 入口 + 两个 detour（Register / Unregister）
+        ├── SyncArchiveIndex_Core.h          # 表布局、旁路索引、与原版逐条对应的快速路径
+        └── SyncArchiveIndex_Targets.h       # DX11 / DX12 两张 RVA + 字节哈希表
 ```
 
 ---
@@ -98,6 +108,7 @@ UnlockModelLimit: exe image = DX12
 [DX12] hooks installed: %d/2
 UnlockModelLimit[DX12]: installed (%zu patches)
 [ModConfig] registered; dir=...\ModConfigs
+[SyncArchiveIndex] active on CivilizationVI_DX12.exe: FGameSyncManager::Register 0x7f77c0 / Unregister 0x7f9200 hooked, 11 ranges verified; Verify=0 Audit=1 / 已生效
 ```
 
 > `%d` / `%zu` 是格式串里的运行时数值，不是固定数字；站点集合随 exe 版本变化。

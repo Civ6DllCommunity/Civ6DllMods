@@ -22,8 +22,20 @@
 		<Filter Include="NewFeature\LuaAPI">
 			<UniqueIdentifier>{A1C4E892-3F6B-4D27-9E05-7B2D8F1A6C43}</UniqueIdentifier>
 		</Filter>
+		<Filter Include="NewFeature\Performance">
+			<UniqueIdentifier>{BD221164-7F72-417C-A2CC-6B3C04C75937}</UniqueIdentifier>
+		</Filter>
 	</ItemGroup>
 	<ItemGroup>
+		<ClInclude Include="NewFeature\Performance\SyncArchiveIndex\SyncArchiveIndex.h">
+			<Filter>NewFeature\Performance</Filter>
+		</ClInclude>
+		<ClInclude Include="NewFeature\Performance\SyncArchiveIndex\SyncArchiveIndex_Core.h">
+			<Filter>NewFeature\Performance</Filter>
+		</ClInclude>
+		<ClInclude Include="NewFeature\Performance\SyncArchiveIndex\SyncArchiveIndex_Targets.h">
+			<Filter>NewFeature\Performance</Filter>
+		</ClInclude>
 		<ClInclude Include="BugFix\UnlockModelLimit\UnlockModelLimit.h">
 			<Filter>BugFix</Filter>
 		</ClInclude>
@@ -53,6 +65,9 @@
 		</ClInclude>
 	</ItemGroup>
 	<ItemGroup>
+		<ClCompile Include="NewFeature\Performance\SyncArchiveIndex\SyncArchiveIndex.cpp">
+			<Filter>NewFeature\Performance</Filter>
+		</ClCompile>
 		<ClCompile Include="BugFix\UnlockModelLimit\UnlockModelLimit.cpp">
 			<Filter>BugFix</Filter>
 		</ClCompile>
