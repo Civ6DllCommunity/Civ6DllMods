@@ -24,7 +24,6 @@
 #include "BugFix/UnitDamageCap/UnitDamageCap.h"
 #include "BugFix/TerrainTypeRefresh/TerrainTypeRefresh.h"
 #include "BugFix/PeaceOnElimination/PeaceOnElimination.h"
-#include "NewFeature/GameRule/PolicyObsolescenceTiming/PolicyObsolescenceTiming.h"
 #include "NewFeature/LuaAPI/GreatWorkAPI/GreatWorkAPI.h"
 #include "NewFeature/LuaAPI/ModifierManagerAPI/ModifierManagerAPI.h"
 #include "NewFeature/LuaAPI/UnitLevelAPI/UnitLevelAPI.h"
@@ -101,11 +100,6 @@ extern "C" __declspec(dllexport) int OnLoad(HookContext* ctx) {
 	// TerrainTypeRefresh_Init(api);
 	PeaceOnElimination_Init(api);
 
-	// ---- NewFeature / GameRule ----
-	// 会改变对局结果的规则调整。PolicyObsolescenceTiming 自己核对入口字节、自己检查
-	// IsImageLoaded / Lua 入口：核对失败只关掉本模块（可选的立即过期另算，缺了不影响延后）。
-	PolicyObsolescenceTiming_Init(api);
-
 	// ---- NewFeature / LuaAPI ----
 	GreatWorkAPI_Init(api);
 	ModifierManagerAPI_Init(api);
@@ -146,7 +140,6 @@ extern "C" __declspec(dllexport) void OnUnload() {
 	UnitDamageCap_Shutdown();
 	// TerrainTypeRefresh_Shutdown();   // 与上面的 _Init 一同停用
 	PeaceOnElimination_Shutdown();
-	PolicyObsolescenceTiming_Shutdown();
 	GreatWorkAPI_Shutdown();
 	ModifierManagerAPI_Shutdown();
 	UnitLevelAPI_Shutdown();
