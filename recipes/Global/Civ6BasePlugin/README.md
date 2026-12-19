@@ -21,7 +21,7 @@ Civilization VI 的「基础插件集」Global 侧，跑在 [Civ6DllLoader] runt
 
 | 模块 | 解决什么问题 |
 | --- | --- |
-| [UnlockModelLimit](dll/BugFix/UnlockModelLimit/README.md) | 引擎的模型 / 材质数量上限：原版资源一多就报错甚至渲染失败，装后可支撑更大的模组规模 |
+| [UnlockModelLimit](dll/BugFix/UnlockModelLimit/README.md) **（暂时停用）** | 引擎的模型 / 材质数量上限：原版资源一多就报错甚至渲染失败，装后可支撑更大的模组规模 |
 | TerrainRebake（开发中） | 运行时改地形类型后重写目标格的渲染材质槽。只处理单材质段的纯色地形，过渡格直接放弃；由 GameCore 侧 `TerrainTypeRefresh` 按需触发 |
 
 ### NewFeature / LuaAPI —— 补 Lua 接口

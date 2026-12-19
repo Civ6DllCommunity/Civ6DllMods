@@ -21,13 +21,13 @@
 
 | 工程 | 说明 |
 | --- | --- |
-| [Civ6BasePlugin](recipes/Global/Civ6BasePlugin/README.md) | 基础插件集。`UnlockModelLimit` 解除引擎的模型 / 材质数量上限，支撑更大的模组规模；`ModConfig` 给模组作者提供配置读写的 Lua 接口；另有 **1 项性能优化**（`SyncArchiveIndex`：去掉同步对象登记表的平方级查找，读档、过回合、退回主菜单变快） |
+| [Civ6BasePlugin](recipes/Global/Civ6BasePlugin/README.md) | 基础插件集。`UnlockModelLimit` 解除引擎的模型 / 材质数量上限，支撑更大的模组规模**（暂时停用）**；`ModConfig` 给模组作者提供配置读写的 Lua 接口；另有 **1 项性能优化**（`SyncArchiveIndex`：去掉同步对象登记表的平方级查找，读档、过回合、退回主菜单变快） |
 
 ### GameCore 域
 
 | 工程 | 说明 |
 | --- | --- |
-| [Civ6BasePlugin_GameCore](recipes/GameCore/Civ6BasePlugin_GameCore/README.md) | 基础插件集。**修 9 个原版缺陷**（巨作分配卡顿 / 巨作类型与槽位无法新增 / 产出加成不叠加 / 改巨作槽数会吞掉已放置的巨作 / 巨作不触发挂载的 Modifier / `InitUnitValidAdjacentHex` 返回 nil / 单位血量超 100 打不死 / 击败对手结束战争时和平类 Requirement 不刷新 / `SetTerrainType` 后 3D 地形不刷新**（开发中）**）+ **补 3 组 Lua 接口**（巨作 / 修饰符 / 单位等级）+ **2 个自定义 Requirement**（玩家属性阈值 / 地块道路类型）+ **1 个自定义 Effect**（`EFFECT_ADJUST_PLOT_PROPERTY`）+ **1 项性能优化**（`CityPlotScan`：地块变化时"城市拥有已改良资源"条件不再逐格扫全图，后期过回合变快） |
+| [Civ6BasePlugin_GameCore](recipes/GameCore/Civ6BasePlugin_GameCore/README.md) | 基础插件集。**修 9 个原版缺陷**（巨作分配卡顿**（暂时停用）** / 巨作类型与槽位无法新增 / 产出加成不叠加 / 改巨作槽数会吞掉已放置的巨作 / 巨作不触发挂载的 Modifier / `InitUnitValidAdjacentHex` 返回 nil / 单位血量超 100 打不死 / 击败对手结束战争时和平类 Requirement 不刷新 / `SetTerrainType` 后 3D 地形不刷新**（开发中）**）+ **补 3 组 Lua 接口**（巨作 / 修饰符 / 单位等级）+ **2 个自定义 Requirement**（玩家属性阈值 / 地块道路类型）+ **1 个自定义 Effect**（`EFFECT_ADJUST_PLOT_PROPERTY`）+ **1 项性能优化**（`CityPlotScan`：地块变化时"城市拥有已改良资源"条件不再逐格扫全图，后期过回合变快） |
 | [FourRing](recipes/GameCore/FourRing/README.md) | 最小实战 hook：`ComputePlotsFromRadius` 固定返回 43（调用点再加 18 得 61），验证按名取符号 + `InstallHook` |
 
 > 目录里每个工程都带 `README.md`，讲清楚它改了什么、怎么定位目标、踩过哪些坑。上表的链接直达。

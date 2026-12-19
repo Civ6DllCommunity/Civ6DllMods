@@ -21,7 +21,7 @@ Every module has its own README explaining what problem it solves, how it is imp
 
 | Module | What problem it solves |
 | --- | --- |
-| [UnlockModelLimit](dll/BugFix/UnlockModelLimit/README.md) | The engine's model / material count limits: vanilla already errors out or even fails to render once assets pile up; with this installed, a much larger mod scale is supported |
+| [UnlockModelLimit](dll/BugFix/UnlockModelLimit/README.md) **(temporarily disabled)** | The engine's model / material count limits: vanilla already errors out or even fails to render once assets pile up; with this installed, a much larger mod scale is supported |
 | TerrainRebake (work in progress) | Rewrites the render material slots of the target cell after a runtime terrain-type change. Only single-material solid terrain is handled; transition cells are skipped. Triggered on demand by `TerrainTypeRefresh` on the GameCore side |
 
 ### APIExtension — adds Lua interfaces

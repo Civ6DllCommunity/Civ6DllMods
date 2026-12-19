@@ -82,7 +82,22 @@ extern "C" __declspec(dllexport) int OnLoad(HookContext* ctx) {
 	api->Log("%s", "Civ6BasePlugin_GameCore: OnLoad");
 
 	// ---- BugFix ----
-	GreatWorkOptimizer_Init(api);
+	// GreatWorkOptimizer 暂时停用，有确定性的版本之前不要放开（源码保留）。
+	// GreatWorkOptimizer is disabled until a deterministic version exists (source kept).
+	//
+	// Hook_Execute（GreatWorkOptimizer.cpp:210）对人类玩家、以及巨作哈希等于一份
+	// 全局共享缓存（g_cachedHash / g_hasCache，:92，非原子）的 AI 整次跳过
+	// CultureAi_GreatWorks::Execute。Execute 作为 TBB 任务跑在工作线程上；哈希
+	// 不含玩家 id，没有巨作的玩家全部等于 FNV 初值。于是哪个 AI 被跳过取决于线程
+	// 调度和本进程的历史，被跳过的 CalculateGreatWorkValues 结果（参与同步哈希）
+	// 和 AI 的巨作调动在各机器上不同 -> 联机不同步。跳过时也没有置任务完成标志
+	// [this+0x30]。
+	// Execute runs as a TBB job on worker threads; the skip test compares against
+	// one shared, non-atomic cache whose hash has no player id (every player with
+	// no great works hashes to the FNV basis), so which AI is skipped depends on
+	// thread ordering and process history -> multiplayer desync. The skip also
+	// never sets the job-done flag [this+0x30].
+	// GreatWorkOptimizer_Init(api);
 	GreatWorkTypeLookup_Init(api);
 	GreatWorkYieldStack_Init(api);
 	GreatWorkPreserve_Init(api);
@@ -131,7 +146,7 @@ extern "C" __declspec(dllexport) int OnLoad(HookContext* ctx) {
 
 extern "C" __declspec(dllexport) void OnUnload() {
 	// 钩子/脚本登记由 Loader 按 owner 统一回收；这里只断引用，避免 detour 跳回已卸载模块。
-	GreatWorkOptimizer_Shutdown();
+	// GreatWorkOptimizer_Shutdown();   // 与上面的 _Init 一同停用
 	GreatWorkTypeLookup_Shutdown();
 	GreatWorkYieldStack_Shutdown();
 	GreatWorkPreserve_Shutdown();
