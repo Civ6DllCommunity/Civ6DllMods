@@ -21,7 +21,7 @@ Civilization VI 的 **GameCore 生命周期插件工程**，跑在 [Civ6DllLoade
 
 | 模块 | 解决什么问题 |
 | --- | --- |
-| [GreatWorkOptimizer](dll/BugFix/GreatWorkOptimizer/README.md) | 大后期 AI 计算巨作分配时的卡顿（O(G³) 重算） |
+| [GreatWorkOptimizer](dll/BugFix/GreatWorkOptimizer/README.md) **（暂时停用）** | 大后期 AI 计算巨作分配时的卡顿（O(G³) 重算） |
 | [GreatWorkTypeLookup](dll/BugFix/GreatWorkTypeLookup/README.md) | 模组新增的巨作类型 / 巨作槽类型无法被引擎识别 |
 | [GreatWorkYieldStack](dll/BugFix/GreatWorkYieldStack/README.md) | 同种巨作来自多个来源的产出加成不叠加，只有一条生效 |
 | [GreatWorkPreserve](dll/BugFix/GreatWorkPreserve/README.md) | 改变额外巨作槽数量时，该建筑已放置的巨作全部丢失 |

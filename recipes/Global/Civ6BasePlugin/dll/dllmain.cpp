@@ -67,7 +67,32 @@ extern "C" __declspec(dllexport) int OnLoad(HookContext* ctx) {
 	// 字节核对不过或挂钩被拒时只写日志、本模块不生效。
 	SyncArchiveIndex_Init(api);
 
-	UnlockModelLimit_Init(api);
+	// UnlockModelLimit 暂时停用，修好之前不要放开（源码保留）。
+	// UnlockModelLimit is disabled until fixed (source kept).
+	//
+	// 1) DX11 的 IB/VB Release detour（UnlockModelLimit.cpp:868 / :880）以
+	//    `add tempReg, firstSize` 结尾，ZF 被清掉，引用计数减一之后的 jne 恒跳：
+	//    IB/VB 句柄永远进不了删除队列，句柄只增不减，模型一多（换时代时最明显）
+	//    就顶到上限；AddResource 此时返回句柄 0，调用方不检查，后续缓冲区都和
+	//    0 号槽重叠。推断这会造成模型/颜色错乱、边界线损坏、换时代崩溃
+	//    （与玩家报告的现象吻合；因果链来自代码分析，尚未在日志中直接看到）。
+	//    The DX11 Release detour ends with `add tempReg, firstSize`, which clears
+	//    ZF, so the `jne` after the refcount decrement is always taken: IB/VB
+	//    handles are never queued for deletion, the cap is eventually hit,
+	//    AddResource returns handle 0 (unchecked) and later buffers alias slot 0
+	//    -> inferred to cause wrong models/colours, broken borders and crashes on
+	//    era change (matches player reports; not yet observed in a log).
+	// 2) DX11/DX12 改写 disp32 与上限字节时都不核对原值（UnlockModelLimit.cpp:463、
+	//    :894；UnlockModelLimit_Dx12.cpp:820）；DX12 不看 dx12_InstallHooks() 的返回值
+	//    （UnlockModelLimit_Dx12.cpp:1449），钩子装失败也照样打重定向补丁。与其它
+	//    解除模型上限的修复同时存在时不安全。
+	//    Disp32 / limit-byte patches do not check the original bytes, and DX12
+	//    applies the redirects even if dx12_InstallHooks() fails, so it is unsafe
+	//    next to other model-limit fixes.
+	//
+	// 恢复条件：Release detour 保留 ZF、补丁前核对原字节、钩子失败时跳过补丁。
+	// UnlockModelLimit_Init(api);
+
 	// TerrainRebake 暂时停用（见 TerrainRebake.h 顶部的开关说明）。
 	//
 	// 原因：它的 resolveFn() 还用着单份 DX11 的 RVA 常量（kRvaHexWeights /

@@ -21,7 +21,7 @@ Every module has its own README explaining which defect it fixes, how it is loca
 
 | Module | What problem it solves |
 | --- | --- |
-| [GreatWorkOptimizer](dll/BugFix/GreatWorkOptimizer/README.md) | Stutter when the late-game AI computes Great Work assignment (O(G³) recomputation) |
+| [GreatWorkOptimizer](dll/BugFix/GreatWorkOptimizer/README.md) **(temporarily disabled)** | Stutter when the late-game AI computes Great Work assignment (O(G³) recomputation) |
 | [GreatWorkTypeLookup](dll/BugFix/GreatWorkTypeLookup/README.md) | Great Work types / Great Work slot types added by mods cannot be recognized by the engine |
 | [GreatWorkYieldStack](dll/BugFix/GreatWorkYieldStack/README.md) | Yield bonuses from multiple sources for the same Great Work type do not stack, only one of them takes effect |
 | [GreatWorkPreserve](dll/BugFix/GreatWorkPreserve/README.md) | When the number of extra Great Work slots changes, all Great Works already placed in that building are lost |
